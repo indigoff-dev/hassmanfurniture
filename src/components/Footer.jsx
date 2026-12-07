@@ -17,6 +17,9 @@ export default function Footer() {
             <a className="ft__mail" href={`mailto:${CONTACT.email}`}>
               {CONTACT.email}
             </a>
+            <a className="ft__tel" href={`tel:${CONTACT.tel}`}>
+              {CONTACT.phone}
+            </a>
             <button type="button" className="link" onClick={openQuote}>
               {t.visit_cta} <span className="arrow" />
             </button>
@@ -32,7 +35,7 @@ export default function Footer() {
             </nav>
           ))}
           <nav className="ft__col" aria-label="Social">
-            <span className="caps muted">Social</span>
+            <span className="caps muted">{t.follow}</span>
             {CONTACT.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
                 {s.label}

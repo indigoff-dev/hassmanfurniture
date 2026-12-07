@@ -19,6 +19,15 @@
   line-height: 1.1;
   transition: opacity 0.4s;
 }
+.ft__tel {
+  margin-top: -8px;
+  font-size: 15px;
+  color: var(--on-dark);
+  transition: color 0.4s;
+}
+.ft__tel:hover {
+  color: #fff;
+}
 .ft__mail:hover {
   opacity: 0.6;
 }

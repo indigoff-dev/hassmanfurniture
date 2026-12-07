@@ -154,3 +154,43 @@ Object.assign(T.en, {
   view_sel: 'View selection', your_sel: 'Your selection', prev: 'Previous', next: 'Next',
   menu_explore: 'Explore', menu_house: 'The house',
 })
+
+// Textos del sitio original (hassmanfurniture.com). En inglés son literales; en español, su traducción.
+Object.assign(T.es, {
+  hero_kicker: 'Libera tu creatividad', hero_l1: 'Eleva tu espacio,', hero_l2: 'define tu *estilo*.',
+  hero_body: 'Transforma tu espacio con nuestras piezas cuidadosamente seleccionadas.',
+  hero_cta: 'Descubrir', hero_alt: 'Sillón Hassman en un interior',
+  house: 'Hassman Furniture',
+  statement: 'Nuestras colecciones nacen de un diseño exclusivo, una manufactura única, lujo y desempeño tecnológico.',
+  statement_body: '',
+  coll_kicker: 'Colecciones', coll_l1: 'Nuestras', coll_l2: '*colecciones*.',
+  coll_lead: 'Nuestras colecciones nacen de un diseño exclusivo, una manufactura única, lujo y desempeño tecnológico.',
+  mat_kicker: 'Hassman', mat_l1: 'Donde el diseño', mat_l2: 'se encuentra con el *lujo*.',
+  mat_body: 'Redefine cualquier ambiente con nuestro mobiliario de lujo de alto desempeño.',
+  visit_kicker: 'Contacto', visit_l1: 'Tu camino', visit_l2: 'comienza *aquí*.',
+  visit_body: 'Conversemos sobre cómo transformar tu espacio en un refugio de sofisticación, que refleje la esencia de tu visión.',
+  catalogue_cta: 'Descargar catálogos',
+  footer_contact: 'Contacto', follow: 'Síguenos',
+  rights: '© Hassman Furniture. Todos los derechos reservados.',
+})
+Object.assign(T.en, {
+  hero_kicker: 'Unleash your creativity', hero_l1: 'Elevate Your Space,', hero_l2: 'Define Your *Style*.',
+  hero_body: 'Transform your space with our carefully selected pieces.',
+  hero_cta: 'Discover', hero_alt: 'Hassman lounge chair in an interior',
+  house: 'Hassman Furniture',
+  statement: 'Our collections are created with exclusive design, unique craftsmanship, luxury and technological performance.',
+  statement_body: '',
+  coll_kicker: 'Collections', coll_l1: 'Our', coll_l2: '*Collections*.',
+  coll_lead: 'Our collections are created with exclusive design, unique craftsmanship, luxury and technological performance.',
+  mat_kicker: 'Hassman', mat_l1: 'Where design', mat_l2: 'meets *luxury*.',
+  mat_body: 'Redefine any environment with our high-performance luxury furniture.',
+  visit_kicker: 'Contact', visit_l1: 'Your journey', visit_l2: 'begins *here*.',
+  visit_body: 'Let’s start a conversation about transforming your space into a haven of sophistication that reflects the essence of your unique vision.',
+  catalogue_cta: 'Download our catalogues',
+  footer_contact: 'Contact', follow: 'Follow us',
+  rights: '© Hassman Furniture. All rights reserved.',
+})
+
+// Controles del carrusel de colecciones.
+Object.assign(T.es, { prev_coll: 'Colección anterior', next_coll: 'Colección siguiente' })
+Object.assign(T.en, { prev_coll: 'Previous collection', next_coll: 'Next collection' })

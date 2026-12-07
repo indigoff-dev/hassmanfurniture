@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, FEATURED_PRODUCT, FRAMES, HOME_IMAGES, UPHOLSTERIES, findCategory, pad } from '../data/catalog'
 import { useCatalog } from '../context/catalog'
@@ -8,7 +8,7 @@ import ProductCard from '../components/ProductCard'
 import Lines from '../components/Lines'
 import { rich } from '../lib/rich'
 import useReveals from '../hooks/useReveals'
-import { EASE, ScrollTrigger, finePointer, gsap, introDone, reducedMotion, useGSAP } from '../lib/motion'
+import { EASE, ScrollTrigger, finePointer, gsap, introDone, reducedMotion, scrollTo, useGSAP } from '../lib/motion'
 import './Home.css'
 
 const SECTOR_IMAGES = ['oficina', 'lounge', 'sofas', 'juntas']
@@ -22,13 +22,13 @@ export default function Home() {
   useReveals(root, [lang, featured.length])
   useHero(root)
   useManifesto(root, [lang])
-  useCollectionsScroll(root)
+  const coll = useCollectionsScroll(root)
 
   const heroFallback = (e) => {
     if (e.currentTarget.src !== HOME_IMAGES.heroFallback) e.currentTarget.src = HOME_IMAGES.heroFallback
   }
 
-  const manifesto = `${t.statement} ${t.statement_body}`.split(' ')
+  const manifesto = [t.statement, t.statement_body].filter(Boolean).join(' ').split(' ')
 
   return (
     <div ref={root}>
@@ -79,9 +79,9 @@ export default function Home() {
       </section>
 
       {/* — 3. Colecciones en desplazamiento horizontal — */}
-      <section className="hs">
+      <section className="hs" aria-roledescription="carousel" aria-label={t.coll_title}>
         <div className="hs__pin">
-          <div className="hs__track">
+          <div className="hs__track" tabIndex={-1}>
             <div className="hs__intro">
               <p className="caps kicker muted">{t.coll_kicker}</p>
               <Lines className="t-display" lines={[t.coll_l1, rich(t.coll_l2)]} />
@@ -104,6 +104,23 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+
+          <div className="hs__controls">
+            <span className="numeral hs__index" aria-live="polite">
+              {pad(Math.max(coll.index, 0) + 1)} <i>/ {pad(CATEGORIES.length)}</i>
+            </span>
+            <span className="hs__progress" aria-hidden="true">
+              <span style={{ transform: `scaleX(${coll.progress})` }} />
+            </span>
+            <div className="hs__arrows">
+              <button type="button" className="hs__arrow" aria-label={t.prev_coll} onClick={() => coll.go(-1)} disabled={coll.progress <= 0.001}>
+                <span className="arrow arrow--left" />
+              </button>
+              <button type="button" className="hs__arrow" aria-label={t.next_coll} onClick={() => coll.go(1)} disabled={coll.progress >= 0.999}>
+                <span className="arrow" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -327,16 +344,41 @@ function useManifesto(root, deps) {
   )
 }
 
-// Colecciones: en escritorio la sección se fija y el carril avanza en horizontal.
+// Posiciones horizontales (px) en las que cada tarjeta queda alineada al margen izquierdo.
+// `pinned`: en escritorio el carril no tiene scroll propio; su recorrido es su ancho menos la ventana.
+function getStops(track, pinned) {
+  const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
+  const max = Math.max(0, track.scrollWidth - (pinned ? window.innerWidth : track.clientWidth))
+  const cards = [...track.querySelectorAll('.hs__card')]
+  return { max, list: [0, ...cards.map((c) => Math.min(c.offsetLeft - pad, max))] }
+}
+
+// Traduce un desplazamiento (px) a índice de tarjeta (−1 = intro) y progreso 0–1.
+function measure(track, x, pinned) {
+  const { list, max } = getStops(track, pinned)
+  let i = 0
+  list.forEach((v, n) => {
+    if (x >= v - 8) i = n
+  })
+  return { index: i - 1, progress: max ? Math.min(1, Math.max(0, x / max)) : 0 }
+}
+
+// Colecciones: en escritorio la sección se fija y el carril avanza en horizontal con el scroll;
+// en móvil es un carril con scroll-snap. Las flechas (botones y teclado) saltan de tarjeta en tarjeta.
 function useCollectionsScroll(root) {
+  const st = useRef(null)
+  const goRef = useRef(null)
+  const pending = useRef({ x: 0, until: 0 })
+  const [state, setState] = useState({ index: -1, progress: 0 })
+  const update = (next) => setState((s) => (s.index === next.index && Math.abs(s.progress - next.progress) < 0.002 ? s : next))
+
   useGSAP(
     () => {
-      if (reducedMotion()) return
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 900px)', () => {
+      mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
         const track = root.current.querySelector('.hs__track')
         const distance = () => track.scrollWidth - window.innerWidth
-        gsap.to(track, {
+        const tween = gsap.to(track, {
           x: () => -distance(),
           ease: 'none',
           scrollTrigger: {
@@ -344,14 +386,81 @@ function useCollectionsScroll(root) {
             pin: '.hs__pin',
             start: 'top top',
             end: () => '+=' + distance(),
-            scrub: 1,
+            scrub: 0.6,
             invalidateOnRefresh: true,
+            onUpdate: (self) => update(measure(track, self.progress * distance(), true)),
           },
         })
+        st.current = tween.scrollTrigger
         ScrollTrigger.refresh()
+        return () => {
+          st.current = null
+        }
       })
       return () => mm.revert()
     },
     { scope: root },
   )
+
+  const go = (dir) => {
+    const track = root.current?.querySelector('.hs__track')
+    if (!track) return
+    const trigger = st.current
+    const { list, max } = getStops(track, !!trigger)
+    if (!max) return
+    // Si aún se está animando un salto anterior, se parte de su destino para no perder clics.
+    const now = performance.now()
+    const current = now < pending.current.until ? pending.current.x : trigger ? trigger.progress * max : track.scrollLeft
+    // Siguiente parada a la derecha o a la izquierda de la posición actual.
+    const target = dir > 0 ? (list.find((v) => v > current + 8) ?? max) : ([...list].reverse().find((v) => v < current - 8) ?? 0)
+    pending.current = { x: target, until: now + (trigger ? 1400 : 900) }
+    if (trigger) scrollTo(trigger.start + (target / max) * (trigger.end - trigger.start))
+    else if (reducedMotion()) track.scrollLeft = target
+    else {
+      // El scroll suave nativo se cancela con scroll-snap; se anima con GSAP y el snap se suspende.
+      track.style.scrollSnapType = 'none'
+      gsap.to(track, {
+        scrollLeft: target,
+        duration: 0.9,
+        ease: 'power3.out',
+        overwrite: true,
+        onComplete: () => (track.style.scrollSnapType = ''),
+      })
+    }
+  }
+
+  useEffect(() => {
+    goRef.current = go
+  })
+
+  useEffect(() => {
+    const section = root.current?.querySelector('.hs')
+    const track = section?.querySelector('.hs__track')
+    if (!track) return
+    // Móvil / movimiento reducido: el carril se desplaza de forma nativa.
+    const onScroll = () => {
+      if (st.current) return
+      const next = measure(track, track.scrollLeft)
+      setState((s) => (s.index === next.index && Math.abs(s.progress - next.progress) < 0.002 ? s : next))
+    }
+    // Flechas del teclado mientras el carrusel ocupa la pantalla.
+    let visible = false
+    const io = new IntersectionObserver(([e]) => (visible = e.intersectionRatio > 0.6), { threshold: [0, 0.6, 1] })
+    io.observe(section.querySelector('.hs__pin'))
+    const onKey = (e) => {
+      if (!visible || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return
+      if (e.target.closest?.('input, textarea, select, [contenteditable]')) return
+      e.preventDefault()
+      goRef.current?.(e.key === 'ArrowRight' ? 1 : -1)
+    }
+    track.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      io.disconnect()
+      track.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [root])
+
+  return { ...state, go }
 }

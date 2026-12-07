@@ -10,7 +10,7 @@ export const CATEGORIES = [
   { id: 'sillas', group: 'seating', en: 'Chairs', es: 'Sillas', sub: { es: 'Comedor · Visita · Cafetería', en: 'Dining · Guest · Café' }, img: '2023/09/Captura-de-Pantalla-2022-11-10-a-las-11.49-1-1024x683.jpg' },
   { id: 'bancos', group: 'seating', en: 'Stools', es: 'Bancos altos', sub: { es: 'Barra · Isla · Cafetería', en: 'Bar · Island · Café' }, img: '2025/02/Stools_HassmanFurniture.png' },
   { id: 'sofas', group: 'seating', en: 'Sofas', es: 'Sofás', sub: { es: 'Lobby · Recepción · Residencial', en: 'Lobby · Reception · Residential' }, img: '2023/09/20220325062906_15836-1024x683.jpg' },
-  { id: 'escritorios', group: 'tables', en: 'Desks', es: 'Escritorios', sub: { es: 'Operativo · Ejecutivo · Bench', en: 'Task · Executive · Bench' }, img: '2025/02/Captura-de-Pantalla-2025-02-25-a-las-16.12.48.png' },
+  { id: 'escritorios', group: 'tables', en: 'Desk', es: 'Escritorios', sub: { es: 'Operativo · Ejecutivo · Bench', en: 'Task · Executive · Bench' }, img: '2025/02/Captura-de-Pantalla-2025-02-25-a-las-16.12.48.png' },
   { id: 'juntas', group: 'tables', en: 'Meeting Room', es: 'Sala de juntas', sub: { es: 'Juntas · Consejo · Colaboración', en: 'Meeting · Board · Collaboration' }, img: '2023/09/Captura-de-Pantalla-2022-11-14-a-las-17.56-1024x684.jpg' },
   { id: 'mesas', group: 'tables', en: 'Side & Coffee Tables', es: 'Mesas auxiliares y de centro', sub: { es: 'Centro · Auxiliar · Lounge', en: 'Coffee · Side · Lounge' }, img: '2023/09/20220412113110_35675-1024x684.jpg' },
 ].map((c) => ({ ...c, img: UPLOADS + c.img }))
@@ -52,6 +52,8 @@ export const FEATURED_PRODUCT = 'tad'
 
 export const CONTACT = {
   email: 'info@hassmanfurniture.com',
+  phone: '+52 56 4410 5278',
+  tel: '+525644105278',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/hassman.furniture' },
     { label: 'Facebook', href: 'https://www.facebook.com/Hassman.furniture' },

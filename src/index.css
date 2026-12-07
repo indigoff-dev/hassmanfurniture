@@ -1,6 +1,7 @@
 /* Maison Hassman — dirección de arte de alto lujo en blanco y negro.
-   Blanco puro, negro tinta y grises neutros; Cormorant Garamond monumental para titulares
-   e Inter Tight en versalitas finas para la interfaz. Sin radios, mucho aire, movimiento lento. */
+   Blanco puro, negro tinta y grises neutros. Tipografías de la marca (hassmanfurniture.com):
+   Baskerville para titulares e ITC Avant Garde Gothic para la interfaz. Se usan las del sistema
+   si están instaladas y, si no, sus equivalentes libres: Libre Baskerville y Questrial. Sin radios, mucho aire, movimiento lento. */
 :root {
   --bg: #ffffff;
   --cream: #f4f4f2; /* gris perla para paneles */
@@ -16,9 +17,9 @@
   --on-dark: #b9b9b9;
   --line-dark: rgba(255, 255, 255, 0.16);
 
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-body: 'Inter Tight', system-ui, sans-serif;
-  --font-ui: 'Inter Tight', system-ui, sans-serif;
+  --font-display: 'Baskerville', 'Baskerville-Regular', 'Libre Baskerville', 'Times New Roman', serif;
+  --font-body: 'ITC Avant Garde Gothic', 'ITC AVANT', 'Avant Garde', 'Questrial', system-ui, sans-serif;
+  --font-ui: var(--font-body);
 
   --max: 1560px;
   --gutter: clamp(20px, 4vw, 64px);

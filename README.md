@@ -1,8 +1,8 @@
 # Hassman Furniture
 
 Sitio de catálogo con solicitud de cotización, bilingüe (ES/EN). React 19 + Vite + React Router.
-Dirección de arte de alto lujo en blanco y negro: Cormorant Garamond monumental para titulares,
-Inter Tight en versalitas para la interfaz y movimiento cinematográfico con GSAP + Lenis
+Dirección de arte de alto lujo en blanco y negro: Baskerville para titulares (la tipografía de la marca),
+ITC Avant Garde Gothic en versalitas para la interfaz y movimiento cinematográfico con GSAP + Lenis
 (intro, revelados por línea, parallax, galería horizontal fijada y cursor con etiqueta).
 Todo el movimiento se desactiva si el sistema pide "reducir movimiento".
 
