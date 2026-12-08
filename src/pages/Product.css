@@ -65,7 +65,7 @@
   font-size: 9.5px;
 }
 .pd__value {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 22px;
   line-height: 1;
@@ -145,7 +145,7 @@
 .qty span {
   min-width: 48px;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 22px;
 }
 .pd__actions {
@@ -177,7 +177,7 @@
 }
 .pd__specs dd {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: clamp(22px, 2vw, 30px);
   line-height: 1.25;
 }
@@ -203,13 +203,14 @@
 }
 .pd__pager-name {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   font-size: clamp(44px, 6vw, 104px);
   line-height: 1;
   transition: transform 0.9s var(--ease);
 }
 .pd__pager-link:hover .pd__pager-name {
-  font-style: italic;
+  color: var(--accent);
   transform: translateX(16px);
 }
 .pd__pager-link--next:hover .pd__pager-name {

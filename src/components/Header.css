@@ -93,14 +93,15 @@
   width: 100%;
 }
 
+/* Logotipo del brandbook; hereda el color del encabezado (carbón o blanco sobre el hero). */
 .wordmark {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: 0.42em;
-  margin-right: -0.42em;
-  text-transform: uppercase;
+  display: block;
+  line-height: 0;
+}
+.wordmark .logo {
+  display: block;
+  width: 132px;
+  height: auto;
 }
 
 .hd__langs {
@@ -137,9 +138,7 @@
   .hd__label {
     display: none;
   }
-  .wordmark {
-    font-size: 20px;
-    letter-spacing: 0.3em;
-    margin-right: -0.3em;
+  .wordmark .logo {
+    width: 104px;
   }
 }

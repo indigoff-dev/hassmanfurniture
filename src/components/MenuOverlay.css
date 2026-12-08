@@ -105,14 +105,14 @@
 .menu__name {
   display: inline-block;
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 700;
   font-size: clamp(30px, 3.9vw, 62px);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   transition: transform 0.8s var(--ease);
 }
 .menu__item.is-active .menu__name {
-  font-style: italic;
+  color: var(--brand-sand);
   transform: translateX(14px);
 }
 

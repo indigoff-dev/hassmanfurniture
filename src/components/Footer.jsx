@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { CATEGORIES, CONTACT, GROUPS } from '../data/catalog'
 import { useLang } from '../context/lang'
 import { useQuote } from '../context/quote'
+import Logo from './Logo'
 import './Footer.css'
 
 export default function Footer() {
@@ -45,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div className="ft__brand" aria-hidden="true">
-          Hassman
+          <Logo />
         </div>
 
         <div className="ft__bottom caps">

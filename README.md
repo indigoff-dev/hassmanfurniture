@@ -1,8 +1,10 @@
 # Hassman Furniture
 
 Sitio de catálogo con solicitud de cotización, bilingüe (ES/EN). React 19 + Vite + React Router.
-Dirección de arte de alto lujo en blanco y negro: Baskerville para titulares (la tipografía de la marca),
-ITC Avant Garde Gothic en versalitas para la interfaz y movimiento cinematográfico con GSAP + Lenis
+Identidad del brandbook de Hassman: logotipo en vector (`src/components/Logo.jsx`), colores de marca
+(gris #878787, gris verdoso #768787, malva #baaba6, arena #e1d4c8 y carbón #1c1c1c), títulos en
+ITC Avant Garde Gothic Bold, subtítulos en Baskerville y texto en Helvetica Light (con Urbanist y
+Libre Baskerville de respaldo si no están instaladas). Movimiento cinematográfico con GSAP + Lenis
 (intro, revelados por línea, parallax, galería horizontal fijada y cursor con etiqueta).
 Todo el movimiento se desactiva si el sistema pide "reducir movimiento".
 

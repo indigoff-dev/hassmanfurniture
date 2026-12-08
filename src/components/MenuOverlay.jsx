@@ -5,6 +5,7 @@ import { LANGS } from '../i18n/translations'
 import { useLang } from '../context/lang'
 import useLockBody from '../hooks/useLockBody'
 import { gsap, reducedMotion, useGSAP } from '../lib/motion'
+import Logo from './Logo'
 import './MenuOverlay.css'
 
 // Menú a pantalla completa: lista monumental de colecciones con vista previa de la imagen.
@@ -49,7 +50,9 @@ export default function MenuOverlay({ onClose }) {
           <span aria-hidden="true" className="menu__x" />
           {t.close}
         </button>
-        <span className="wordmark">Hassman</span>
+        <span className="wordmark">
+          <Logo />
+        </span>
         <div className="menu__langs">
           {LANGS.map((l) => (
             <button key={l} type="button" aria-pressed={l === lang} onClick={() => setLang(l)}>

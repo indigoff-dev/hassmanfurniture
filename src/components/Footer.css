@@ -13,9 +13,11 @@
   gap: 18px;
 }
 .ft__mail {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(28px, 3vw, 48px);
+  max-width: 100%;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 34px);
+  overflow-wrap: anywhere;
   line-height: 1.1;
   transition: opacity 0.4s;
 }
@@ -47,17 +49,15 @@
 .ft__col a:hover {
   color: #fff;
 }
+/* Logotipo a todo lo ancho, en arena sobre carbón (aplicación de color del brandbook). */
 .ft__brand {
-  margin: clamp(64px, 9vw, 140px) 0 24px;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(64px, 19.5vw, 400px);
-  line-height: 0.78;
-  letter-spacing: -0.03em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fff;
+  margin: clamp(64px, 9vw, 140px) 0 32px;
+  color: var(--brand-sand);
+}
+.ft__brand .logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .ft__bottom {
   display: flex;

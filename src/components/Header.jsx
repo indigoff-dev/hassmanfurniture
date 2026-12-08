@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { LANGS } from '../i18n/translations'
 import { useLang } from '../context/lang'
 import { useQuote } from '../context/quote'
+import Logo from './Logo'
 import MenuOverlay from './MenuOverlay'
 import './Header.css'
 
@@ -51,7 +52,7 @@ export default function Header() {
           </div>
 
           <Link to="/" className="wordmark" aria-label="Hassman Furniture">
-            Hassman
+            <Logo />
           </Link>
 
           <div className="hd__side hd__side--end">
