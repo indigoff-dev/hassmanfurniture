@@ -37,12 +37,12 @@ export default function Intro() {
         setDone(true)
       }
       const tl = gsap.timeline({ onComplete: end })
-      tl.from('.intro__logo', { yPercent: 115, duration: 0.8, ease: 'expo.out' })
-        .from('.intro__tag', { opacity: 0, y: 8, duration: 0.5, ease: 'power2.out' }, '-=0.4')
-        .from('.intro__line', { scaleX: 0, duration: 0.6, ease: 'expo.inOut' }, '-=0.5')
-        .to('.intro__brand, .intro__tag, .intro__line', { opacity: 0, duration: 0.3, ease: 'power2.in' }, '+=0.15')
-        .to(root.current, { yPercent: -100, duration: 0.7, ease: 'expo.inOut' }, '-=0.05')
-        .add(finishIntro, '-=0.45')
+      tl.from('.intro__logo', { yPercent: 115, duration: 0.55, ease: 'expo.out' })
+        .from('.intro__tag', { opacity: 0, y: 8, duration: 0.35, ease: 'power2.out' }, '-=0.3')
+        .from('.intro__line', { scaleX: 0, duration: 0.4, ease: 'expo.inOut' }, '-=0.35')
+        .to('.intro__brand, .intro__tag, .intro__line', { opacity: 0, duration: 0.2, ease: 'power2.in' }, '+=0.05')
+        .to(root.current, { yPercent: -100, duration: 0.5, ease: 'expo.inOut' })
+        .add(finishIntro, '-=0.35')
     },
     { scope: root },
   )

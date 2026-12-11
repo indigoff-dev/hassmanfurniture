@@ -207,7 +207,7 @@
   letter-spacing: -0.03em;
   font-size: clamp(44px, 6vw, 104px);
   line-height: 1;
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.5s var(--ease);
 }
 .pd__pager-link:hover .pd__pager-name {
   color: var(--accent);

@@ -7,7 +7,7 @@
   aspect-ratio: 3 / 4;
 }
 .pc__img img {
-  transition: transform 1s var(--ease);
+  transition: transform 0.5s var(--ease);
 }
 .pc:hover .pc__img img {
   transform: scale(1.05);
@@ -30,7 +30,7 @@
   background: var(--ink);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 1s var(--ease-lux);
+  transition: transform 0.5s var(--ease-lux);
 }
 .pc:hover .pc__info::after {
   transform: none;

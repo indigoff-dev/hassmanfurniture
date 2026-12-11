@@ -14,33 +14,33 @@ export default function useReveals(scope, deps = []) {
     () => {
       if (reducedMotion()) return
       const q = gsap.utils.selector(scope)
-      const at = (el, start = 'top 88%') => ({ trigger: el, start, once: true })
+      const at = (el, start = 'top 96%') => ({ trigger: el, start, once: true })
       const delay = (el) => Number(el.dataset.delay || 0)
 
       q('[data-reveal="up"]').forEach((el) =>
-        gsap.from(el, { y: 20, opacity: 0, duration: 0.7, ease: EASE, delay: delay(el), scrollTrigger: at(el) }),
+        gsap.from(el, { y: 16, opacity: 0, duration: 0.5, ease: EASE, delay: delay(el), scrollTrigger: at(el) }),
       )
       q('[data-reveal="fade"]').forEach((el) =>
-        gsap.from(el, { opacity: 0, duration: 0.6, ease: 'power2.out', delay: delay(el), scrollTrigger: at(el) }),
+        gsap.from(el, { opacity: 0, duration: 0.4, ease: 'power2.out', delay: delay(el), scrollTrigger: at(el) }),
       )
       q('[data-reveal="mask"]').forEach((el) =>
         gsap.from(el.querySelectorAll('.mask > span'), {
           yPercent: 110,
-          duration: 0.8,
+          duration: 0.6,
           ease: EASE,
-          stagger: 0.06,
+          stagger: 0.04,
           delay: delay(el),
-          scrollTrigger: at(el, 'top 92%'),
+          scrollTrigger: at(el, 'top 98%'),
         }),
       )
       q('[data-reveal="clip"]').forEach((el) => {
-        const tl = gsap.timeline({ scrollTrigger: at(el, 'top 88%'), delay: delay(el) })
-        tl.from(el, { opacity: 0, y: 24, duration: 0.8, ease: EASE, clearProps: 'transform' })
+        const tl = gsap.timeline({ scrollTrigger: at(el), delay: delay(el) })
+        tl.from(el, { opacity: 0, y: 16, duration: 0.55, ease: EASE, clearProps: 'transform' })
         const img = el.querySelector('img')
         if (img) {
           // Una transición CSS sobre transform (zoom al pasar el mouse) pelearía con la animación.
           img.style.transition = 'none'
-          tl.from(img, { scale: 1.06, duration: 0.9, ease: EASE, clearProps: 'transform,transition' }, 0)
+          tl.from(img, { scale: 1.04, duration: 0.6, ease: EASE, clearProps: 'transform,transition' }, 0)
         }
       })
       ScrollTrigger.refresh()

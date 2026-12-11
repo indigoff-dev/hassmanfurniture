@@ -15,8 +15,9 @@ export default function Cursor() {
     if (!enabled) return
     const el = dot.current
     document.documentElement.classList.add('has-cursor')
-    const x = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' })
-    const y = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' })
+    // Seguimiento casi inmediato: un atraso largo hace sentir lenta toda la página.
+    const x = gsap.quickTo(el, 'x', { duration: 0.12, ease: 'power2.out' })
+    const y = gsap.quickTo(el, 'y', { duration: 0.12, ease: 'power2.out' })
     const move = (e) => {
       x(e.clientX)
       y(e.clientY)

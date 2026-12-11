@@ -337,10 +337,10 @@ function useManifesto(root, deps) {
       if (reducedMotion()) return
       gsap.from('.manifesto__word', {
         opacity: 0.15,
-        duration: 0.6,
-        stagger: 0.02,
+        duration: 0.4,
+        stagger: 0.012,
         ease: 'power1.out',
-        scrollTrigger: { trigger: '.manifesto__text', start: 'top 85%', once: true },
+        scrollTrigger: { trigger: '.manifesto__text', start: 'top 95%', once: true },
       })
     },
     { scope: root, dependencies: deps, revertOnUpdate: true },

@@ -20,16 +20,25 @@ export default function Header() {
 
   useEffect(() => {
     let last = window.scrollY
-    const onScroll = () => {
+    let frame = 0
+    const update = () => {
+      frame = 0
       const y = window.scrollY
       setSolid(y > (overHero ? window.innerHeight * 0.85 : 10))
-      setHidden(y > 240 && y > last + 2)
-      if (y < last - 2) setHidden(false)
+      if (y > 240 && y > last + 2) setHidden(true)
+      else if (y < last - 2 || y <= 240) setHidden(false)
       last = y
     }
-    onScroll()
+    // Como mucho una actualización por cuadro, aunque lleguen varios eventos de scroll.
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [overHero])
 
   const tone = overHero && !solid ? 'hd--over' : 'hd--solid'

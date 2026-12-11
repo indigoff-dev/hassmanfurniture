@@ -270,7 +270,7 @@ footer[id] {
   height: 1px;
   background: currentColor;
   transform-origin: right;
-  transition: transform 0.8s var(--ease-lux);
+  transition: transform 0.45s var(--ease-lux);
 }
 .link:hover::after {
   transform: scaleX(0);
@@ -280,7 +280,7 @@ footer[id] {
   height: 1px;
   background: currentColor;
   position: relative;
-  transition: width 0.6s var(--ease);
+  transition: width 0.35s var(--ease);
 }
 .link .arrow::after {
   content: '';
@@ -319,7 +319,7 @@ footer[id] {
   letter-spacing: 0.32em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.6s var(--ease-lux), border-color 0.6s var(--ease-lux);
+  transition: color 0.35s var(--ease-lux), border-color 0.35s var(--ease-lux);
 }
 .btn::before {
   content: '';
@@ -328,7 +328,7 @@ footer[id] {
   z-index: -1;
   background: var(--bg);
   transform: translateY(101%);
-  transition: transform 0.6s var(--ease-lux);
+  transition: transform 0.35s var(--ease-lux);
 }
 .btn:hover {
   color: var(--ink);
@@ -412,7 +412,7 @@ footer[id] {
   height: 1px;
   background: var(--ink);
   transform: scaleX(0);
-  transition: transform 0.6s var(--ease-lux);
+  transition: transform 0.35s var(--ease-lux);
 }
 .tab:hover {
   color: var(--ink);
@@ -438,7 +438,7 @@ footer[id] {
   object-fit: cover;
 }
 .zoom img {
-  transition: transform 1s var(--ease);
+  transition: transform 0.5s var(--ease);
 }
 .zoom:hover img {
   transform: scale(1.045);
