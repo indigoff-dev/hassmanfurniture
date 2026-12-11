@@ -89,26 +89,86 @@
 }
 
 /* — 2. Manifiesto — */
+/* Rejilla de 12 columnas: etiqueta a la izquierda, frase a la derecha y los cuatro valores debajo. */
 .manifesto {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(56px, 7vw, 112px);
   padding-top: var(--section);
   padding-bottom: var(--section);
 }
+.manifesto__kicker {
+  grid-column: 1 / span 3;
+  align-self: start;
+  margin-top: 0.9em;
+}
 .manifesto__text {
-  max-width: 22ch;
+  grid-column: 4 / -1;
+  max-width: 24ch;
+  margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(38px, 5.6vw, 96px);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-size: clamp(32px, 4.1vw, 68px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--brand-gray);
+  text-wrap: pretty;
 }
-.manifesto__text::first-letter {
-  font-style: italic;
+/* Los cuatro valores de la marca, en tinta; el resto de la frase en gris. */
+.manifesto__word.is-em {
+  color: var(--ink);
 }
-.manifesto__sign {
-  align-self: flex-end;
+.manifesto__pillars {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.pillar__num {
+  font-size: 16px;
+  color: var(--accent);
+}
+.pillar__title {
+  font-size: clamp(19px, 1.5vw, 24px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.pillar__desc {
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--body);
+}
+@media (max-width: 1024px) {
+  .manifesto__kicker,
+  .manifesto__text {
+    grid-column: 1 / -1;
+  }
+  .manifesto {
+    row-gap: 40px;
+  }
+  .manifesto__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .manifesto__pillars {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
 }
 
 /* — 3. Colecciones horizontal — */

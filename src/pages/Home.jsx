@@ -28,7 +28,15 @@ export default function Home() {
     if (e.currentTarget.src !== HOME_IMAGES.heroFallback) e.currentTarget.src = HOME_IMAGES.heroFallback
   }
 
-  const manifesto = [t.statement, t.statement_body].filter(Boolean).join(' ').split(' ')
+  // Palabras del manifiesto; las frases entre *asteriscos* (los cuatro valores) van resaltadas.
+  const manifesto = [t.statement, t.statement_body]
+    .filter(Boolean)
+    .join(' ')
+    .split(/(\*[^*]+\*)/)
+    .flatMap((part) => {
+      const em = part.startsWith('*')
+      return (em ? part.slice(1, -1) : part).split(' ').filter(Boolean).map((w) => ({ w, em }))
+    })
 
   return (
     <div ref={root}>
@@ -63,19 +71,25 @@ export default function Home() {
 
       {/* — 2. Manifiesto — */}
       <section id="estudio" className="manifesto wrap">
-        <p className="caps kicker muted" data-reveal="fade">
+        <p className="caps kicker muted manifesto__kicker" data-reveal="fade">
           {t.house}
         </p>
         <p className="manifesto__text">
-          {manifesto.map((w, i) => (
-            <span key={i} className="manifesto__word">
+          {manifesto.map(({ w, em }, i) => (
+            <span key={i} className={`manifesto__word ${em ? 'is-em' : ''}`}>
               {w}{' '}
             </span>
           ))}
         </p>
-        <p className="manifesto__sign caps muted" data-reveal="fade">
-          Hassman — {t.meta3}
-        </p>
+        <ol className="manifesto__pillars">
+          {t.pillars.map(([title, desc], i) => (
+            <li key={title} className="pillar" data-reveal="up" data-delay={i * 0.06}>
+              <span className="numeral pillar__num">{pad(i + 1)}</span>
+              <h3 className="pillar__title">{title}</h3>
+              <p className="pillar__desc">{desc}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* — 3. Colecciones en desplazamiento horizontal — */}
