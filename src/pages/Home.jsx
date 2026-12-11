@@ -8,7 +8,7 @@ import ProductCard from '../components/ProductCard'
 import Lines from '../components/Lines'
 import { rich } from '../lib/rich'
 import useReveals from '../hooks/useReveals'
-import { EASE, finePointer, gsap, introDone, reducedMotion, useGSAP } from '../lib/motion'
+import { EASE, gsap, introDone, reducedMotion, useGSAP } from '../lib/motion'
 import './Home.css'
 
 const SECTOR_IMAGES = ['oficina', 'lounge', 'sofas', 'juntas']
@@ -254,28 +254,14 @@ export default function Home() {
 }
 
 // Lista de sectores con una imagen que sigue al cursor.
+// Proyectos: lista de sectores a la izquierda y, en escritorio, un panel fijo a la derecha que
+// muestra la imagen del sector activo (el primero por defecto; cambia al pasar el mouse o con el foco).
 function Sectors() {
   const { t } = useLang()
-  const [hover, setHover] = useState(-1)
-  const preview = useRef(null)
-  const follow = useRef(null)
-
-  useGSAP(() => {
-    if (!finePointer() || reducedMotion()) return
-    follow.current = {
-      x: gsap.quickTo(preview.current, 'x', { duration: 0.8, ease: 'power3.out' }),
-      y: gsap.quickTo(preview.current, 'y', { duration: 0.8, ease: 'power3.out' }),
-    }
-  })
-
-  const move = (e) => {
-    if (!follow.current) return
-    follow.current.x(e.clientX)
-    follow.current.y(e.clientY)
-  }
+  const [active, setActive] = useState(0)
 
   return (
-    <section id="proyectos" className="sectors wrap section" onPointerMove={move} onPointerLeave={() => setHover(-1)}>
+    <section id="proyectos" className="sectors wrap section">
       <header className="row-head">
         <div>
           <p className="caps kicker muted" data-reveal="fade">
@@ -284,19 +270,34 @@ function Sectors() {
           <Lines className="t-title" lines={[t.sectors_title]} />
         </div>
       </header>
-      <ol className="sectors__list">
-        {t.sectors.map(([title, desc], i) => (
-          <li key={title} className={`sector ${hover === i ? 'is-active' : ''} ${hover > -1 && hover !== i ? 'is-dim' : ''}`} onPointerEnter={() => setHover(i)} data-reveal="up">
-            <span className="numeral sector__num">{pad(i + 1)}</span>
-            <h3 className="sector__name">{title}</h3>
-            <p className="sector__desc">{desc}</p>
-          </li>
-        ))}
-      </ol>
-      <div ref={preview} className={`sectors__preview ${hover > -1 ? 'is-on' : ''}`} aria-hidden="true">
-        {SECTOR_IMAGES.map((id, i) => (
-          <img key={id} src={findCategory(id).img} alt="" className={hover === i ? 'is-active' : ''} loading="lazy" />
-        ))}
+      <div className="sectors__body">
+        <ol className="sectors__list">
+          {t.sectors.map(([title, desc], i) => (
+            <li
+              key={title}
+              className={`sector ${active === i ? 'is-active' : ''}`}
+              onPointerEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              tabIndex={0}
+              data-reveal="up"
+            >
+              <span className="numeral sector__num">{pad(i + 1)}</span>
+              <h3 className="sector__name">{title}</h3>
+              <p className="sector__desc">{desc}</p>
+            </li>
+          ))}
+        </ol>
+        <figure className="sectors__media" aria-hidden="true">
+          <div className="sectors__frame ph">
+            {SECTOR_IMAGES.map((id, i) => (
+              <img key={id} src={findCategory(id).img} alt="" className={active === i ? 'is-active' : ''} loading="lazy" />
+            ))}
+          </div>
+          <figcaption className="caps sectors__cap">
+            <span className="numeral">{pad(active + 1)}</span>
+            <span>{t.sectors[active][0]}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
