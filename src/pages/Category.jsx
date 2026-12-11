@@ -55,7 +55,7 @@ export default function Category() {
         <div className="wrap page-body">
           <div className="grid-products grid-products--3">
             {products.map((p, i) => (
-              <div key={p.id} data-reveal="up" data-delay={(i % 3) * 0.12}>
+              <div key={p.id} data-reveal="up" data-delay={(i % 3) * 0.06}>
                 <ProductCard product={p} index={i} />
               </div>
             ))}

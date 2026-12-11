@@ -4,7 +4,6 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import QuoteDrawer from './components/QuoteDrawer'
 import ScrollManager from './components/ScrollManager'
-import SmoothScroll from './components/SmoothScroll'
 import Intro from './components/Intro'
 import Cursor from './components/Cursor'
 import Home from './pages/Home'
@@ -42,7 +41,6 @@ function Site() {
   return (
     <>
       <Intro />
-      <SmoothScroll />
       <Cursor />
       <a href="#contenido" className="skip">
         {t.skip}

@@ -24,7 +24,10 @@ export default function Cursor() {
     }
     const over = (e) => {
       const target = e.target.closest?.('[data-cursor]')
-      setHovered({ label: target ? target.dataset.cursor : '', path: window.location.pathname })
+      const label = target ? target.dataset.cursor : ''
+      const path = window.location.pathname
+      // Sólo re-renderiza si cambió la etiqueta (pointerover se dispara en cada elemento que cruza).
+      setHovered((h) => (h.label === label && h.path === path ? h : { label, path }))
     }
     const leave = () => el.classList.remove('is-visible')
     window.addEventListener('pointermove', move)

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, FEATURED_PRODUCT, FRAMES, HOME_IMAGES, UPHOLSTERIES, findCategory, pad } from '../data/catalog'
 import { useCatalog } from '../context/catalog'
@@ -8,7 +8,7 @@ import ProductCard from '../components/ProductCard'
 import Lines from '../components/Lines'
 import { rich } from '../lib/rich'
 import useReveals from '../hooks/useReveals'
-import { EASE, ScrollTrigger, finePointer, gsap, introDone, reducedMotion, scrollTo, useGSAP } from '../lib/motion'
+import { EASE, finePointer, gsap, introDone, reducedMotion, useGSAP } from '../lib/motion'
 import './Home.css'
 
 const SECTOR_IMAGES = ['oficina', 'lounge', 'sofas', 'juntas']
@@ -22,7 +22,7 @@ export default function Home() {
   useReveals(root, [lang, featured.length])
   useHero(root)
   useManifesto(root, [lang])
-  const coll = useCollectionsScroll(root)
+  const { barRef, ...coll } = useCollectionsScroll(root)
 
   const heroFallback = (e) => {
     if (e.currentTarget.src !== HOME_IMAGES.heroFallback) e.currentTarget.src = HOME_IMAGES.heroFallback
@@ -111,13 +111,13 @@ export default function Home() {
               {pad(Math.max(coll.index, 0) + 1)} <i>/ {pad(CATEGORIES.length)}</i>
             </span>
             <span className="hs__progress" aria-hidden="true">
-              <span style={{ transform: `scaleX(${coll.progress})` }} />
+              <span ref={barRef} />
             </span>
             <div className="hs__arrows">
-              <button type="button" className="hs__arrow" aria-label={t.prev_coll} onClick={() => coll.go(-1)} disabled={coll.progress <= 0.001}>
+              <button type="button" className="hs__arrow" aria-label={t.prev_coll} onClick={() => coll.go(-1)} disabled={coll.atStart}>
                 <span className="arrow arrow--left" />
               </button>
-              <button type="button" className="hs__arrow" aria-label={t.next_coll} onClick={() => coll.go(1)} disabled={coll.progress >= 0.999}>
+              <button type="button" className="hs__arrow" aria-label={t.next_coll} onClick={() => coll.go(1)} disabled={coll.atEnd}>
                 <span className="arrow" />
               </button>
             </div>
@@ -129,7 +129,7 @@ export default function Home() {
       <section className="feature wrap section">
         <div className="feature__media">
           <div className="ph feature__main" data-reveal="clip">
-            <img src={HOME_IMAGES.heroTile} alt="Tad" loading="lazy" data-parallax="6" />
+            <img src={HOME_IMAGES.heroTile} alt="Tad" loading="lazy" />
           </div>
           <div className="ph feature__inset" data-reveal="clip" data-delay="0.3">
             <img src={findCategory('oficina').img} alt="" loading="lazy" />
@@ -218,7 +218,7 @@ export default function Home() {
           </div>
         </div>
         <div className="ph matter__img" data-reveal="clip">
-          <img src={findCategory('lounge').img} alt="" loading="lazy" data-parallax="8" />
+          <img src={findCategory('lounge').img} alt="" loading="lazy" />
         </div>
       </section>
 
@@ -228,7 +228,7 @@ export default function Home() {
       {/* — 8. Cita privada — */}
       <section className="visit dark">
         <div className="visit__bg">
-          <img src={findCategory('juntas').img} alt="" loading="lazy" data-parallax="12" />
+          <img src={findCategory('juntas').img} alt="" loading="lazy" />
         </div>
         <span className="visit__shade" />
         <div className="visit__inner">
@@ -302,60 +302,48 @@ function Sectors() {
   )
 }
 
-// Entrada del hero (después de la intro) y parallax al salir.
+// Entrada del hero (después de la intro). Sin parallax ligado al scroll: lo hacía pesado.
 function useHero(root) {
   useGSAP(
     () => {
       if (reducedMotion()) return
       const tl = gsap.timeline({ paused: true, defaults: { ease: EASE } })
-      tl.fromTo('.hero__img', { scale: 1.22 }, { scale: 1, duration: 3.2, ease: 'expo.out' })
-        .from('.hero__title .mask > span', { yPercent: 115, duration: 1.8, stagger: 0.12 }, 0.2)
-        .from('.hero__kicker, .hero__body, .hero__cta, .hero__scroll', { opacity: 0, y: 24, duration: 1.4, stagger: 0.1 }, 0.7)
+      tl.fromTo('.hero__img', { scale: 1.05 }, { scale: 1, duration: 1.2, ease: 'power3.out', clearProps: 'transform' })
+        .from('.hero__title .mask > span', { yPercent: 110, duration: 0.8, stagger: 0.06 }, 0)
+        .from('.hero__kicker, .hero__body, .hero__cta, .hero__scroll', { opacity: 0, y: 12, duration: 0.6, stagger: 0.05 }, 0.25)
       introDone.then(() => tl.play())
-
-      gsap.to('.hero__media', {
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      })
-      gsap.to('.hero__inner', {
-        yPercent: -12,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: true },
-      })
     },
     { scope: root },
   )
 }
 
-// El manifiesto se ilumina palabra por palabra al avanzar.
+// El manifiesto aparece palabra por palabra una sola vez (antes se iluminaba ligado al scroll).
 function useManifesto(root, deps) {
   useGSAP(
     () => {
       if (reducedMotion()) return
-      gsap.fromTo(
-        '.manifesto__word',
-        { opacity: 0.12 },
-        { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.manifesto__text', start: 'top 80%', end: 'bottom 45%', scrub: true } },
-      )
+      gsap.from('.manifesto__word', {
+        opacity: 0.15,
+        duration: 0.6,
+        stagger: 0.02,
+        ease: 'power1.out',
+        scrollTrigger: { trigger: '.manifesto__text', start: 'top 85%', once: true },
+      })
     },
     { scope: root, dependencies: deps, revertOnUpdate: true },
   )
 }
 
-// Posiciones horizontales (px) en las que cada tarjeta queda alineada al margen izquierdo.
-// `pinned`: en escritorio el carril no tiene scroll propio; su recorrido es su ancho menos la ventana.
-function getStops(track, pinned) {
+// Posiciones horizontales (px) en las que cada tarjeta queda alineada al margen izquierdo del carril.
+function getStops(track) {
   const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
-  const max = Math.max(0, track.scrollWidth - (pinned ? window.innerWidth : track.clientWidth))
+  const max = Math.max(0, track.scrollWidth - track.clientWidth)
   const cards = [...track.querySelectorAll('.hs__card')]
   return { max, list: [0, ...cards.map((c) => Math.min(c.offsetLeft - pad, max))] }
 }
 
 // Traduce un desplazamiento (px) a índice de tarjeta (−1 = intro) y progreso 0–1.
-function measure(track, x, pinned) {
-  const { list, max } = getStops(track, pinned)
+function measure({ list, max }, x) {
   let i = 0
   list.forEach((v, n) => {
     if (x >= v - 8) i = n
@@ -363,65 +351,45 @@ function measure(track, x, pinned) {
   return { index: i - 1, progress: max ? Math.min(1, Math.max(0, x / max)) : 0 }
 }
 
-// Colecciones: en escritorio la sección se fija y el carril avanza en horizontal con el scroll;
-// en móvil es un carril con scroll-snap. Las flechas (botones y teclado) saltan de tarjeta en tarjeta.
+// Colecciones: un carril horizontal con scroll nativo y scroll-snap (antes, en escritorio, la sección
+// se fijaba y el carril avanzaba con el scroll vertical, lo que hacía pesada la página).
+// Las flechas (botones y teclado) saltan de tarjeta en tarjeta.
 function useCollectionsScroll(root) {
-  const st = useRef(null)
   const goRef = useRef(null)
+  const updateRef = useRef(null)
   const pending = useRef({ x: 0, until: 0 })
-  const [state, setState] = useState({ index: -1, progress: 0 })
-  const update = (next) => setState((s) => (s.index === next.index && Math.abs(s.progress - next.progress) < 0.002 ? s : next))
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-        const track = root.current.querySelector('.hs__track')
-        const distance = () => track.scrollWidth - window.innerWidth
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hs',
-            pin: '.hs__pin',
-            start: 'top top',
-            end: () => '+=' + distance(),
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => update(measure(track, self.progress * distance(), true)),
-          },
-        })
-        st.current = tween.scrollTrigger
-        ScrollTrigger.refresh()
-        return () => {
-          st.current = null
-        }
-      })
-      return () => mm.revert()
-    },
-    { scope: root },
-  )
+  const bar = useRef(null)
+  const barRef = useCallback((el) => {
+    bar.current = el
+  }, [])
+  // Sólo la tarjeta activa y los extremos pasan por React (cambian pocas veces); la barra de
+  // progreso se mueve directo en el DOM para no volver a renderizar la portada en cada evento.
+  const [state, setState] = useState({ index: -1, atStart: true, atEnd: false })
+  const update = ({ index, progress }) => {
+    if (bar.current) bar.current.style.transform = `scaleX(${progress})`
+    const atStart = progress <= 0.001
+    const atEnd = progress >= 0.999
+    setState((s) => (s.index === index && s.atStart === atStart && s.atEnd === atEnd ? s : { index, atStart, atEnd }))
+  }
 
   const go = (dir) => {
     const track = root.current?.querySelector('.hs__track')
     if (!track) return
-    const trigger = st.current
-    const { list, max } = getStops(track, !!trigger)
+    const { list, max } = getStops(track)
     if (!max) return
     // Si aún se está animando un salto anterior, se parte de su destino para no perder clics.
     const now = performance.now()
-    const current = now < pending.current.until ? pending.current.x : trigger ? trigger.progress * max : track.scrollLeft
+    const current = now < pending.current.until ? pending.current.x : track.scrollLeft
     // Siguiente parada a la derecha o a la izquierda de la posición actual.
     const target = dir > 0 ? (list.find((v) => v > current + 8) ?? max) : ([...list].reverse().find((v) => v < current - 8) ?? 0)
-    pending.current = { x: target, until: now + (trigger ? 1400 : 900) }
-    if (trigger) scrollTo(trigger.start + (target / max) * (trigger.end - trigger.start))
-    else if (reducedMotion()) track.scrollLeft = target
+    pending.current = { x: target, until: now + 700 }
+    if (reducedMotion()) track.scrollLeft = target
     else {
       // El scroll suave nativo se cancela con scroll-snap; se anima con GSAP y el snap se suspende.
       track.style.scrollSnapType = 'none'
       gsap.to(track, {
         scrollLeft: target,
-        duration: 0.9,
+        duration: 0.6,
         ease: 'power3.out',
         overwrite: true,
         onComplete: () => (track.style.scrollSnapType = ''),
@@ -431,19 +399,17 @@ function useCollectionsScroll(root) {
 
   useEffect(() => {
     goRef.current = go
+    updateRef.current = update
   })
 
   useEffect(() => {
     const section = root.current?.querySelector('.hs')
     const track = section?.querySelector('.hs__track')
     if (!track) return
-    // Móvil / movimiento reducido: el carril se desplaza de forma nativa.
-    const onScroll = () => {
-      if (st.current) return
-      const next = measure(track, track.scrollLeft)
-      setState((s) => (s.index === next.index && Math.abs(s.progress - next.progress) < 0.002 ? s : next))
-    }
-    // Flechas del teclado mientras el carrusel ocupa la pantalla.
+    // Se mide en cada evento: las tarjetas cambian de posición al cargar sus imágenes, y leer
+    // offsetLeft es barato porque mover la barra (transform) no invalida el layout.
+    const onScroll = () => updateRef.current(measure(getStops(track), track.scrollLeft))
+    // Flechas del teclado mientras el carrusel está en pantalla.
     let visible = false
     const io = new IntersectionObserver(([e]) => (visible = e.intersectionRatio > 0.6), { threshold: [0, 0.6, 1] })
     io.observe(section.querySelector('.hs__pin'))
@@ -462,5 +428,5 @@ function useCollectionsScroll(root) {
     }
   }, [root])
 
-  return { ...state, go }
+  return { ...state, go, barRef }
 }

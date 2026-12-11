@@ -7,14 +7,12 @@
 }
 .hero__media {
   position: absolute;
-  inset: -2% 0 0;
-  will-change: transform;
+  inset: 0;
 }
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(0.25) contrast(1.05);
 }
 .hero__shade {
   position: absolute;
@@ -131,7 +129,6 @@
   align-items: center;
   gap: clamp(20px, 2.4vw, 40px);
   padding: 0 var(--gutter);
-  will-change: transform;
 }
 .hs__intro {
   flex: 0 0 clamp(320px, 34vw, 560px);
@@ -163,12 +160,10 @@
   max-height: 60vh;
 }
 .hs__img img {
-  transition: transform 1.6s var(--ease), filter 1s var(--ease);
-  filter: grayscale(0.2);
+  transition: transform 1s var(--ease);
 }
 .hs__card:hover .hs__img img {
-  transform: scale(1.05);
-  filter: none;
+  transform: scale(1.04);
 }
 .hs__cap {
   display: grid;
@@ -221,8 +216,8 @@
   position: absolute;
   inset: 0;
   background: var(--ink);
+  transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s linear;
 }
 .hs__arrows {
   display: flex;
@@ -317,7 +312,8 @@
     height: 48px;
   }
 }
-@media (prefers-reduced-motion: reduce) and (min-width: 900px) {
+/* Escritorio: carril horizontal con scroll nativo (sin fijar la sección). */
+@media (min-width: 900px) {
   .hs__pin {
     flex-direction: column;
     align-items: stretch;
@@ -333,6 +329,9 @@
     scroll-snap-type: x mandatory;
     scroll-padding-left: var(--gutter);
     scrollbar-width: none;
+  }
+  .hs__track::-webkit-scrollbar {
+    display: none;
   }
   .hs__card,
   .hs__intro {
@@ -460,7 +459,6 @@
   position: absolute;
   inset: -8% 0;
   height: 116%;
-  filter: grayscale(0.2);
 }
 @media (max-width: 900px) {
   .matter {

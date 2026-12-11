@@ -8,10 +8,9 @@
   transition: transform 0.8s var(--ease-lux), background-color 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s;
   border-bottom: 1px solid transparent;
 }
+/* Fondo sólido: un backdrop-filter con desenfoque se recalcula en cada cuadro del scroll. */
 .hd--solid {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom-color: var(--line);
 }
 .hd--over {

@@ -59,16 +59,6 @@ html {
   scrollbar-color: #bdbdbd transparent;
   scrollbar-width: thin;
 }
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
 
 body {
   margin: 0;
@@ -448,7 +438,7 @@ footer[id] {
   object-fit: cover;
 }
 .zoom img {
-  transition: transform 1.6s var(--ease);
+  transition: transform 1s var(--ease);
 }
 .zoom:hover img {
   transform: scale(1.045);
@@ -552,7 +542,7 @@ textarea.input {
 
 /* Entrada de página */
 .page-enter {
-  animation: page-in 0.9s var(--ease) both;
+  animation: page-in 0.4s var(--ease) both;
 }
 @keyframes page-in {
   from {

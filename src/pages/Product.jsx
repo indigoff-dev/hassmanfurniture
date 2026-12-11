@@ -230,7 +230,7 @@ function ProductView({ product }) {
           </header>
           <div className="grid-products grid-products--3">
             {related.map((p, i) => (
-              <div key={p.id} data-reveal="up" data-delay={i * 0.12}>
+              <div key={p.id} data-reveal="up" data-delay={i * 0.06}>
                 <ProductCard product={p} />
               </div>
             ))}
