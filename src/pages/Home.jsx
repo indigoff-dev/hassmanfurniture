@@ -141,7 +141,7 @@ export default function Home() {
       <section className="feature wrap section">
         <div className="feature__media">
           <div className="ph feature__main" data-reveal="clip">
-            <img src={HOME_IMAGES.heroTile} alt="Tad" loading="lazy" />
+            <img src={HOME_IMAGES.feature} alt="" loading="lazy" />
           </div>
           <div className="ph feature__inset" data-reveal="clip" data-delay="0.3">
             <img src={HOME_IMAGES.featureInset} alt="" loading="lazy" />
