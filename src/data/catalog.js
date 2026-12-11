@@ -42,10 +42,17 @@ export const UPHOLSTERIES = [
   { id: 'mesh', en: 'Mesh', es: 'Malla' },
 ]
 
+// Fotos de ambientes del proveedor (Lightspace), optimizadas en public/img/home.
+const HOME = '/img/home/'
 export const HOME_IMAGES = {
-  hero: UPLOADS + '2023/09/20220325062906_15836.jpg',
+  hero: HOME + 'hero.webp',
   heroFallback: UPLOADS + '2023/09/20220325062906_15836-1024x683.jpg',
   heroTile: UPLOADS + '2023/09/Captura-de-Pantalla-2023-07-05-a-las-13.36-8.jpg',
+  featureInset: HOME + 'feature-inset.webp',
+  matter: HOME + 'matter.webp',
+  visit: HOME + 'visit.webp',
+  // Mismo orden que los sectores: corporativo, hotelería, residencial, arquitectos.
+  sectors: ['sector-corporativo', 'sector-hoteleria', 'sector-residencial', 'sector-arquitectos'].map((n) => HOME + n + '.webp'),
 }
 
 export const FEATURED_PRODUCT = 'tad'

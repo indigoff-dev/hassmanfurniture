@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CATEGORIES, FEATURED_PRODUCT, FRAMES, HOME_IMAGES, UPHOLSTERIES, findCategory, pad } from '../data/catalog'
+import { CATEGORIES, FEATURED_PRODUCT, FRAMES, HOME_IMAGES, UPHOLSTERIES, pad } from '../data/catalog'
 import { useCatalog } from '../context/catalog'
 import { useLang } from '../context/lang'
 import { useQuote } from '../context/quote'
@@ -10,8 +10,6 @@ import { rich } from '../lib/rich'
 import useReveals from '../hooks/useReveals'
 import { EASE, gsap, introDone, reducedMotion, useGSAP } from '../lib/motion'
 import './Home.css'
-
-const SECTOR_IMAGES = ['oficina', 'lounge', 'sofas', 'juntas']
 
 export default function Home() {
   const { t, lang, label } = useLang()
@@ -146,7 +144,7 @@ export default function Home() {
             <img src={HOME_IMAGES.heroTile} alt="Tad" loading="lazy" />
           </div>
           <div className="ph feature__inset" data-reveal="clip" data-delay="0.3">
-            <img src={findCategory('oficina').img} alt="" loading="lazy" />
+            <img src={HOME_IMAGES.featureInset} alt="" loading="lazy" />
           </div>
         </div>
         <div className="feature__copy">
@@ -232,7 +230,7 @@ export default function Home() {
           </div>
         </div>
         <div className="ph matter__img" data-reveal="clip">
-          <img src={findCategory('lounge').img} alt="" loading="lazy" />
+          <img src={HOME_IMAGES.matter} alt="" loading="lazy" />
         </div>
       </section>
 
@@ -242,7 +240,7 @@ export default function Home() {
       {/* — 8. Cita privada — */}
       <section className="visit dark">
         <div className="visit__bg">
-          <img src={findCategory('juntas').img} alt="" loading="lazy" />
+          <img src={HOME_IMAGES.visit} alt="" loading="lazy" />
         </div>
         <span className="visit__shade" />
         <div className="visit__inner">
@@ -303,8 +301,8 @@ function Sectors() {
         </ol>
         <figure className="sectors__media" aria-hidden="true">
           <div className="sectors__frame ph">
-            {SECTOR_IMAGES.map((id, i) => (
-              <img key={id} src={findCategory(id).img} alt="" className={active === i ? 'is-active' : ''} loading="lazy" />
+            {HOME_IMAGES.sectors.map((src, i) => (
+              <img key={src} src={src} alt="" className={active === i ? 'is-active' : ''} loading="lazy" />
             ))}
           </div>
           <figcaption className="caps sectors__cap">

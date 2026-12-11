@@ -18,8 +18,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 28%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.1) 60%);
+    linear-gradient(180deg, rgba(28, 28, 28, 0.5) 0%, rgba(28, 28, 28, 0) 30%),
+    linear-gradient(0deg, rgba(28, 28, 28, 0.82) 0%, rgba(28, 28, 28, 0.35) 45%, rgba(28, 28, 28, 0.12) 75%);
 }
 .hero__inner {
   position: absolute;
@@ -32,7 +32,14 @@
   color: #fff;
 }
 .hero__kicker {
-  opacity: 0.85;
+  opacity: 0.9;
+}
+/* La foto es clara: una sombra suave mantiene legibles los textos pequeños. */
+.hero__kicker,
+.hero__body,
+.hero__cta,
+.hero__scroll {
+  text-shadow: 0 1px 12px rgba(28, 28, 28, 0.55);
 }
 .hero__title {
   font-weight: 700;
@@ -691,7 +698,7 @@
 .visit__shade {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(28, 28, 28, 0.74);
 }
 .visit__inner {
   position: relative;
