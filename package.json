@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "db:setup": "node --env-file=.env.local scripts/db-setup.js"
+    "db:setup": "node --env-file=.env.local scripts/db-setup.js",
+    "db:import": "node --env-file=.env.local scripts/import-products.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",

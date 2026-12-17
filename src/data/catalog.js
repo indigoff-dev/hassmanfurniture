@@ -2,7 +2,7 @@
 // Las imágenes vienen del WordPress actual de Hassman.
 export const UPLOADS = 'https://hassmanfurniture.com/wp-content/uploads/'
 
-export const GROUPS = ['seating', 'tables']
+export const GROUPS = ['seating', 'tables', 'outdoor']
 
 export const CATEGORIES = [
   { id: 'oficina', group: 'seating', en: 'Office Chairs', es: 'Sillas de oficina', sub: { es: 'Operativa · Ejecutiva · Juntas', en: 'Task · Executive · Meeting' }, img: '2023/09/Captura-de-Pantalla-2023-07-05-a-las-13.36-8-1024x683.jpg' },
@@ -13,7 +13,9 @@ export const CATEGORIES = [
   { id: 'escritorios', group: 'tables', en: 'Desk', es: 'Escritorios', sub: { es: 'Operativo · Ejecutivo · Bench', en: 'Task · Executive · Bench' }, img: '2025/02/Captura-de-Pantalla-2025-02-25-a-las-16.12.48.png' },
   { id: 'juntas', group: 'tables', en: 'Meeting Room', es: 'Sala de juntas', sub: { es: 'Juntas · Consejo · Colaboración', en: 'Meeting · Board · Collaboration' }, img: '2023/09/Captura-de-Pantalla-2022-11-14-a-las-17.56-1024x684.jpg' },
   { id: 'mesas', group: 'tables', en: 'Side & Coffee Tables', es: 'Mesas auxiliares y de centro', sub: { es: 'Centro · Auxiliar · Lounge', en: 'Coffee · Side · Lounge' }, img: '2023/09/20220412113110_35675-1024x684.jpg' },
-].map((c) => ({ ...c, img: UPLOADS + c.img }))
+  { id: 'poufs', group: 'seating', en: 'Poufs & Benches', es: 'Poufs y bancas', sub: { es: 'Lobby · Espera · Lounge', en: 'Lobby · Waiting · Lounge' }, img: '/img/productos/xiu-poufs-2.webp' },
+  { id: 'exterior', group: 'outdoor', en: 'Outdoor', es: 'Exterior', sub: { es: 'Terraza · Jardín · Patio', en: 'Terrace · Garden · Patio' }, img: '/img/productos/nalu-2.webp' },
+].map((c) => ({ ...c, img: c.img.startsWith('/') ? c.img : UPLOADS + c.img }))
 
 // Respaldo estático y semilla de la base (scripts/db-setup.js). Los productos vivos
 // salen de /api/products y se editan en /admin.
@@ -42,7 +44,7 @@ export const UPHOLSTERIES = [
   { id: 'mesh', en: 'Mesh', es: 'Malla' },
 ]
 
-// Fotos de ambientes del proveedor (Lightspace), optimizadas en public/img/home.
+// Fotos de ambientes, optimizadas en public/img/home.
 const HOME = '/img/home/'
 export const HOME_IMAGES = {
   hero: HOME + 'hero.webp',
@@ -69,6 +71,8 @@ export const CONTACT = {
 
 export const findCategory = (id) => CATEGORIES.find((c) => c.id === id)
 // Acabados que aplican a un producto (lista vacía en la base = todos).
-export const framesOf = (p) => (p.frames?.length ? FRAMES.filter((f) => p.frames.includes(f.id)) : FRAMES)
-export const uphsOf = (p) => (p.uphs?.length ? UPHOLSTERIES.filter((u) => p.uphs.includes(u.id)) : UPHOLSTERIES)
+// Vacío = todas las opciones; ['none'] = el producto no se configura así (mesas, piezas de madera…).
+export const NONE = 'none'
+export const framesOf = (p) => (p.frames?.includes(NONE) ? [] : p.frames?.length ? FRAMES.filter((f) => p.frames.includes(f.id)) : FRAMES)
+export const uphsOf = (p) => (p.uphs?.includes(NONE) ? [] : p.uphs?.length ? UPHOLSTERIES.filter((u) => p.uphs.includes(u.id)) : UPHOLSTERIES)
 export const pad = (n) => String(n).padStart(2, '0')

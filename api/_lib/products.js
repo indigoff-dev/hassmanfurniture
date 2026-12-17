@@ -64,6 +64,8 @@ const optMoney = (v, label, errors) => {
 }
 
 const isUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u)
+// Imagen: URL completa o foto servida por el propio sitio (public/img/…).
+const isImg = (u) => isUrl(u) || (typeof u === 'string' && /^\/img\/[\w./-]+$/.test(u))
 const text = (v, max = 400) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const pair = (v, max) => ({ es: text(v?.es, max), en: text(v?.en, max) })
 const list = (v, max) => (Array.isArray(v) ? v.slice(0, max) : [])
@@ -81,7 +83,7 @@ export const slugify = (s) =>
 function cleanVariants(v) {
   const seen = new Set()
   return list(v, 20)
-    .map((x) => ({ name: text(x?.name, 80), img: isUrl(x?.img) ? x.img : null }))
+    .map((x) => ({ name: text(x?.name, 80), img: isImg(x?.img) ? x.img : null }))
     .filter((x) => x.name)
     .map((x) => {
       let id = slugify(x.name) || 'modelo'
@@ -131,7 +133,7 @@ export function validate(body, { isNew }) {
     if (!Number.isInteger(stock) || stock < 0) errors.stock = 'Debe ser un entero mayor o igual a 0'
   }
 
-  const imgs = (Array.isArray(b.imgs) ? b.imgs : []).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u))
+  const imgs = (Array.isArray(b.imgs) ? b.imgs : []).filter(isImg)
   if (status === 'publish' && imgs.length === 0) errors.imgs = 'Agrega al menos una imagen para publicar'
 
   const data = {
@@ -147,8 +149,8 @@ export function validate(body, { isNew }) {
     stock,
     descEs: typeof b.descEs === 'string' ? b.descEs.trim() : '',
     descEn: typeof b.descEn === 'string' ? b.descEn.trim() : '',
-    frames: subset(b.frames, FRAMES.map((f) => f.id)),
-    uphs: subset(b.uphs, UPHOLSTERIES.map((u) => u.id)),
+    frames: subset(b.frames, [...FRAMES.map((f) => f.id), 'none']),
+    uphs: subset(b.uphs, [...UPHOLSTERIES.map((u) => u.id), 'none']),
     imgs: [...new Set(imgs)],
     variants: cleanVariants(b.variants),
     colors: cleanColors(b.colors),

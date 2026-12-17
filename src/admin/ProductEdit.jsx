@@ -28,7 +28,7 @@ const EMPTY = {
   sheet: null,
 }
 
-const GROUP_NAMES = { seating: 'Asientos', tables: 'Mesas' }
+const GROUP_NAMES = { seating: 'Asientos', tables: 'Mesas', outdoor: 'Exterior' }
 
 // Normaliza lo que llega de la API para los inputs (null → '').
 const toForm = (p) => ({ ...EMPTY, ...p, sku: p.sku ?? '', price: p.price ?? '', salePrice: p.salePrice ?? '', stock: p.stock ?? 0 })
@@ -93,7 +93,12 @@ function Editor({ id }) {
 
   const setName = (name) => set(isNew && !slugTouched ? { name, id: slugify(name) } : { name })
 
-  const toggleIn = (key, value) => set({ [key]: form[key].includes(value) ? form[key].filter((x) => x !== value) : [...form[key], value] })
+  // 'none' = el producto no lleva esa opción (excluye a las demás).
+  const toggleIn = (key, value) => {
+    const cur = form[key].filter((x) => x !== 'none')
+    if (value === 'none') return set({ [key]: form[key].includes('none') ? [] : ['none'] })
+    set({ [key]: cur.includes(value) ? cur.filter((x) => x !== value) : [...cur, value] })
+  }
 
   const save = async (status) => {
     setBusy(true)
@@ -306,6 +311,10 @@ function Editor({ id }) {
                             {f.es}
                           </label>
                         ))}
+                        <label className="adm-check">
+                          <input type="checkbox" checked={form.frames.includes('none')} onChange={() => toggleIn('frames', 'none')} />
+                          No aplica
+                        </label>
                       </div>
                     </fieldset>
                     <fieldset className="adm-fieldset">
@@ -317,9 +326,13 @@ function Editor({ id }) {
                             {u.es}
                           </label>
                         ))}
+                        <label className="adm-check">
+                          <input type="checkbox" checked={form.uphs.includes('none')} onChange={() => toggleIn('uphs', 'none')} />
+                          No aplica
+                        </label>
                       </div>
                     </fieldset>
-                    <p className="adm-hint">Sin selección se ofrecen todas las opciones en el configurador.</p>
+                    <p className="adm-hint">Sin selección se ofrecen todas las opciones en el configurador; «No aplica» oculta ese selector.</p>
                   </>
                 )}
 

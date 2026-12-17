@@ -32,8 +32,8 @@ function ProductView({ product }) {
   const colors = product.colors || []
 
   const [variant, setVariant] = useState(variants[0]?.id ?? null)
-  const [frame, setFrame] = useState(frames[0].id)
-  const [uph, setUph] = useState(uphs[0].id)
+  const [frame, setFrame] = useState(frames[0]?.id ?? null)
+  const [uph, setUph] = useState(uphs[0]?.id ?? null)
   const [color, setColor] = useState(colors.length ? 0 : null)
   const [qty, setQty] = useState(1)
   const [justAdded, setJustAdded] = useState(false)
@@ -63,7 +63,7 @@ function ProductView({ product }) {
   const details = [
     [t.d_cat, label(cat)],
     [t.d_coll, product.name],
-    [t.d_fin, t.d_fin_v(frames.length, uphs.length)],
+    (frames.length > 0 || uphs.length > 0) && [t.d_fin, t.d_fin_v(frames.length, uphs.length)],
     ...(product.specs || []).map((s) => [label(s.k), label(s.v)]),
     product.sku && ['SKU', product.sku],
   ].filter(Boolean)
@@ -111,32 +111,36 @@ function ProductView({ product }) {
               </Row>
             )}
 
-            <Row label={t.frame} value={label(frameObj)}>
-              <div className="pd__swatches">
-                {frames.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    className="swatch"
-                    style={{ background: f.color }}
-                    title={label(f)}
-                    aria-label={label(f)}
-                    aria-pressed={f.id === frame}
-                    onClick={() => pick(setFrame)(f.id)}
-                  />
-                ))}
-              </div>
-            </Row>
+            {frames.length > 0 && (
+              <Row label={t.frame} value={label(frameObj)}>
+                <div className="pd__swatches">
+                  {frames.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      className="swatch"
+                      style={{ background: f.color }}
+                      title={label(f)}
+                      aria-label={label(f)}
+                      aria-pressed={f.id === frame}
+                      onClick={() => pick(setFrame)(f.id)}
+                    />
+                  ))}
+                </div>
+              </Row>
+            )}
 
-            <Row label={t.upholstery} value={label(uphObj)}>
-              <div className="pd__opts">
-                {uphs.map((u) => (
-                  <button key={u.id} type="button" className="opt" aria-pressed={u.id === uph} onClick={() => pick(setUph)(u.id)}>
-                    {label(u)}
-                  </button>
-                ))}
-              </div>
-            </Row>
+            {uphs.length > 0 && (
+              <Row label={t.upholstery} value={label(uphObj)}>
+                <div className="pd__opts">
+                  {uphs.map((u) => (
+                    <button key={u.id} type="button" className="opt" aria-pressed={u.id === uph} onClick={() => pick(setUph)(u.id)}>
+                      {label(u)}
+                    </button>
+                  ))}
+                </div>
+              </Row>
+            )}
 
             {colors.length > 0 && (
               <Row label={t.color} value={colors[color] && label(colors[color].name)}>

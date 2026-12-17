@@ -29,3 +29,7 @@ ALTER TABLE products ADD COLUMN IF NOT EXISTS variants jsonb NOT NULL DEFAULT '[
 ALTER TABLE products ADD COLUMN IF NOT EXISTS colors   jsonb NOT NULL DEFAULT '[]';
 ALTER TABLE products ADD COLUMN IF NOT EXISTS specs    jsonb NOT NULL DEFAULT '[]';
 ALTER TABLE products ADD COLUMN IF NOT EXISTS sheet    text;
+
+-- Bases creadas antes de que existieran estas columnas.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS frames text[] NOT NULL DEFAULT '{}';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS uphs   text[] NOT NULL DEFAULT '{}';
